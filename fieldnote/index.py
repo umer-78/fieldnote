@@ -66,8 +66,8 @@ class Index:
 
 MONTHS = {m: i for i, m in enumerate(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"], 1)}
 DATES = re.compile(r"(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})|(\d{4})[/.\-](\d{1,2})[/.\-](\d{1,2})|"
-                   r"(\d{1,2})\s*[-/ ]?\s*(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\s*[-/ ]?\s*(\d{2,4})", re.I)
-NOT_THE_TOTAL = re.compile(r"SUB|QTY|QUANTITY|DISC|CASH|CHANGE|TENDER|SAVING|ITEM", re.I)
+                   r"(\d{1,2})\s*[-/ ]?\s*(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\s*[-/ ]?\s*(\d{2,4})", re.IGNORECASE)
+NOT_THE_TOTAL = re.compile(r"SUB|QTY|QUANTITY|DISC|CASH|CHANGE|TENDER|SAVING|ITEM", re.IGNORECASE)
 
 
 def parse_date(text):
